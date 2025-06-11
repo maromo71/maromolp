@@ -1,17 +1,19 @@
 <!DOCTYPE html>
 <html lang="pt-br">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <!-- ATUALIZADO: Título da página -->
     <title>Portal LP - Fatec Mogi Mirim</title>
-    
+
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
+
 <body class="bg-gray-50 text-gray-800">
 
     <!-- Header (Reutilizado) -->
@@ -21,10 +23,19 @@
                 <img src="img/fatec_mogi_mirim.png" alt="Logo Fatec Mogi Mirim" class="h-12 md:h-16">
             </div>
             <div class="flex items-center space-x-4">
-                
-                 <button id="theme-toggle" type="button" class="text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700 focus:outline-none focus:ring-4 focus:ring-gray-200 dark:focus:ring-gray-700 rounded-lg text-sm p-2.5">
-                    <svg id="theme-toggle-dark-icon" class="hidden w-5 h-5" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg>
-                    <svg id="theme-toggle-light-icon" class="hidden w-5 h-5" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd" clip-rule="evenodd"></path></svg>
+
+                <button id="theme-toggle" type="button"
+                    class="text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700 focus:outline-none focus:ring-4 focus:ring-gray-200 dark:focus:ring-gray-700 rounded-lg text-sm p-2.5">
+                    <svg id="theme-toggle-dark-icon" class="hidden w-5 h-5" fill="currentColor" viewBox="0 0 20 20"
+                        xmlns="http://www.w3.org/2000/svg">
+                        <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path>
+                    </svg>
+                    <svg id="theme-toggle-light-icon" class="hidden w-5 h-5" fill="currentColor" viewBox="0 0 20 20"
+                        xmlns="http://www.w3.org/2000/svg">
+                        <path
+                            d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z"
+                            fill-rule="evenodd" clip-rule="evenodd"></path>
+                    </svg>
                 </button>
             </div>
         </div>
@@ -32,7 +43,7 @@
 
     <!-- Main Content -->
     <main class="container mx-auto px-6 py-8">
-        
+
         <!-- ATUALIZADO: Seção de Apresentação -->
         <section class="text-center mb-12">
             <h1 class="text-3xl md:text-5xl font-bold cps-red mb-2">Linguagem de Programação</h1>
@@ -46,29 +57,49 @@
                 <!-- Pilar 1: Variáveis e Tipos -->
                 <div class="flip-card h-48">
                     <div class="flip-card-inner shadow-lg rounded-lg">
-                        <div class="flip-card-front bg-white border-t-4 border-cps-red"><h3 class="text-xl font-semibold text-gray-700">Variáveis e Tipos</h3></div>
-                        <div class="flip-card-back bg-cps-red text-white"><p class="text-sm">O fundamento de tudo: como o programa armazena e representa diferentes tipos de informação.</p></div>
+                        <div class="flip-card-front bg-white border-t-4 border-cps-red">
+                            <h3 class="text-xl font-semibold text-gray-700">Variáveis e Tipos</h3>
+                        </div>
+                        <div class="flip-card-back bg-cps-red text-white">
+                            <p class="text-sm">O fundamento de tudo: como o programa armazena e representa diferentes
+                                tipos de informação.</p>
+                        </div>
                     </div>
                 </div>
                 <!-- Pilar 2: Controle de Fluxo -->
                 <div class="flip-card h-48">
                     <div class="flip-card-inner shadow-lg rounded-lg">
-                        <div class="flip-card-front bg-white border-t-4 border-cps-red"><h3 class="text-xl font-semibold text-gray-700">Controle de Fluxo</h3></div>
-                        <div class="flip-card-back bg-cps-red text-white"><p class="text-sm">Dando inteligência ao código: como tomar decisões (`if`, `switch`) e repetir ações (`for`, `while`).</p></div>
+                        <div class="flip-card-front bg-white border-t-4 border-cps-red">
+                            <h3 class="text-xl font-semibold text-gray-700">Controle de Fluxo</h3>
+                        </div>
+                        <div class="flip-card-back bg-cps-red text-white">
+                            <p class="text-sm">Dando inteligência ao código: como tomar decisões (`if`, `switch`) e
+                                repetir ações (`for`, `while`).</p>
+                        </div>
                     </div>
                 </div>
                 <!-- Pilar 3: Funções -->
                 <div class="flip-card h-48">
                     <div class="flip-card-inner shadow-lg rounded-lg">
-                        <div class="flip-card-front bg-white border-t-4 border-cps-red"><h3 class="text-xl font-semibold text-gray-700">Funções</h3></div>
-                        <div class="flip-card-back bg-cps-red text-white"><p class="text-sm">O poder da modularidade: como organizar o código em blocos reutilizáveis para resolver problemas complexos.</p></div>
+                        <div class="flip-card-front bg-white border-t-4 border-cps-red">
+                            <h3 class="text-xl font-semibold text-gray-700">Funções</h3>
+                        </div>
+                        <div class="flip-card-back bg-cps-red text-white">
+                            <p class="text-sm">O poder da modularidade: como organizar o código em blocos reutilizáveis
+                                para resolver problemas complexos.</p>
+                        </div>
                     </div>
                 </div>
                 <!-- Pilar 4: Ponteiros e Memória -->
                 <div class="flip-card h-48">
                     <div class="flip-card-inner shadow-lg rounded-lg">
-                        <div class="flip-card-front bg-white border-t-4 border-cps-red"><h3 class="text-xl font-semibold text-gray-700">Ponteiros e Memória</h3></div>
-                        <div class="flip-card-back bg-cps-red text-white"><p class="text-sm">O conceito mais poderoso de C: manipulação direta da memória para performance e estruturas de dados avançadas.</p></div>
+                        <div class="flip-card-front bg-white border-t-4 border-cps-red">
+                            <h3 class="text-xl font-semibold text-gray-700">Ponteiros e Memória</h3>
+                        </div>
+                        <div class="flip-card-back bg-cps-red text-white">
+                            <p class="text-sm">O conceito mais poderoso de C: manipulação direta da memória para
+                                performance e estruturas de dados avançadas.</p>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -78,20 +109,181 @@
         <section class="bg-white p-6 md:p-8 rounded-xl shadow-xl">
             <h2 class="text-2xl font-bold mb-6 text-center">Materiais de Aula</h2>
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                
-                <a href="https://maromo.my.canva.site/lp-001" target="_blank" class="material-card"><h3 class="font-bold text-lg cps-red mb-2">LP_Aula01</h3><p class="text-sm">Introdução à Linguagem C: Histórico, vantagens e anatomia básica de um programa.</p></a>
-                <a href="https://maromo.my.canva.site/lp-002" target="_blank" class="material-card"><h3 class="font-bold text-lg cps-red mb-2">LP_Aula02</h3><p class="text-sm">Fundamentos da linguagem: tipos de dados, variáveis, identificadores e I/O básicos.</p></a>
-                <a href="https://maromo.my.canva.site/lp-003" target="_blank" class="material-card"><h3 class="font-bold text-lg cps-red mb-2">LP_Aula03</h3><p class="text-sm">Estruturas de Seleção: controle de fluxo condicional com `if-else` e `switch`.</p></a>
-                <a href="https://maromo.my.canva.site/lp-004" target="_blank" class="material-card"><h3 class="font-bold text-lg cps-red mb-2">LP_Aula04</h3><p class="text-sm">Estruturas de Repetição: laços com `for`, `while`, `do-while`, `break` e `continue`.</p></a>
-                <a href="https://maromo.my.canva.site/lp-005" target="_blank" class="material-card"><h3 class="font-bold text-lg cps-red mb-2">LP_Aula05</h3><p class="text-sm">Manipulação de dados com Vetores (Arrays), Matrizes e introdução a Strings.</p></a>
-                <a href="https://maromo.my.canva.site/lp-006" target="_blank" class="material-card"><h3 class="font-bold text-lg cps-red mb-2">LP_Aula06</h3><p class="text-sm">Modularização com Funções e Procedimentos, parâmetros e valores de retorno.</p></a>
-                <a href="https://maromo.my.canva.site/lp-007" target="_blank" class="material-card"><h3 class="font-bold text-lg cps-red mb-2">LP_Aula07</h3><p class="text-sm">Conceito e aplicação de Funções Recursivas, como o cálculo de fatorial.</p></a>
-                <a href="https://maromo.my.canva.site/lp-008" target="_blank" class="material-card"><h3 class="font-bold text-lg cps-red mb-2">LP_Aula08</h3><p class="text-sm">Introdução a Ponteiros: declaração, operadores (`&`, `*`) e manipulação de memória.</p></a>
-                <a href="https://maromo.my.canva.site/lp-009" target="_blank" class="material-card"><h3 class="font-bold text-lg cps-red mb-2">LP_Aula09</h3><p class="text-sm">Criação de tipos de dados complexos com Estruturas (`struct`) e Registros (`typedef`).</p></a>
-                <a href="https://maromo.my.canva.site/lp-010" target="_blank" class="material-card"><h3 class="font-bold text-lg cps-red mb-2">LP_Aula10</h3><p class="text-sm">Manipulação de Arquivos: abertura, fechamento, leitura e escrita de dados em arquivos texto.</p></a>
+
+                <a href="https://maromo.my.canva.site/lp-001" target="_blank" class="material-card">
+                    <h3 class="font-bold text-lg cps-red mb-2">LP_Aula01</h3>
+                    <p class="text-sm">Introdução à Linguagem C: Histórico, vantagens e anatomia básica de um programa.
+                    </p>
+                </a>
+                <a href="https://maromo.my.canva.site/lp-002" target="_blank" class="material-card">
+                    <h3 class="font-bold text-lg cps-red mb-2">LP_Aula02</h3>
+                    <p class="text-sm">Fundamentos da linguagem: tipos de dados, variáveis, identificadores e I/O
+                        básicos.</p>
+                </a>
+                <a href="https://maromo.my.canva.site/lp-003" target="_blank" class="material-card">
+                    <h3 class="font-bold text-lg cps-red mb-2">LP_Aula03</h3>
+                    <p class="text-sm">Estruturas de Seleção: controle de fluxo condicional com `if-else` e `switch`.
+                    </p>
+                </a>
+                <a href="https://maromo.my.canva.site/lp-004" target="_blank" class="material-card">
+                    <h3 class="font-bold text-lg cps-red mb-2">LP_Aula04</h3>
+                    <p class="text-sm">Estruturas de Repetição: laços com `for`, `while`, `do-while`, `break` e
+                        `continue`.</p>
+                </a>
+                <a href="https://maromo.my.canva.site/lp-005" target="_blank" class="material-card">
+                    <h3 class="font-bold text-lg cps-red mb-2">LP_Aula05</h3>
+                    <p class="text-sm">Manipulação de dados com Vetores (Arrays), Matrizes e introdução a Strings.</p>
+                </a>
+                <a href="https://maromo.my.canva.site/lp-006" target="_blank" class="material-card">
+                    <h3 class="font-bold text-lg cps-red mb-2">LP_Aula06</h3>
+                    <p class="text-sm">Modularização com Funções e Procedimentos, parâmetros e valores de retorno.</p>
+                </a>
+                <a href="https://maromo.my.canva.site/lp-007" target="_blank" class="material-card">
+                    <h3 class="font-bold text-lg cps-red mb-2">LP_Aula07</h3>
+                    <p class="text-sm">Conceito e aplicação de Funções Recursivas, como o cálculo de fatorial.</p>
+                </a>
+                <a href="https://maromo.my.canva.site/lp-008" target="_blank" class="material-card">
+                    <h3 class="font-bold text-lg cps-red mb-2">LP_Aula08</h3>
+                    <p class="text-sm">Introdução a Ponteiros: declaração, operadores (`&`, `*`) e manipulação de
+                        memória.</p>
+                </a>
+                <a href="https://maromo.my.canva.site/lp-009" target="_blank" class="material-card">
+                    <h3 class="font-bold text-lg cps-red mb-2">LP_Aula09</h3>
+                    <p class="text-sm">Criação de tipos de dados complexos com Estruturas (`struct`) e Registros
+                        (`typedef`).</p>
+                </a>
+                <a href="https://maromo.my.canva.site/lp-010" target="_blank" class="material-card">
+                    <h3 class="font-bold text-lg cps-red mb-2">LP_Aula10</h3>
+                    <p class="text-sm">Manipulação de Arquivos: abertura, fechamento, leitura e escrita de dados em
+                        arquivos texto.</p>
+                </a>
 
             </div>
         </section>
+
+        <!-- INÍCIO DA NOVA SEÇÃO: INFORMAÇÕES ACADÊMICAS -->
+        <section class="mt-16">
+            <h2 class="text-2xl font-bold text-center mb-8">Informações Acadêmicas da Disciplina</h2>
+            <div class="space-y-4 max-w-4xl mx-auto">
+
+                <!-- Item: Objetivo -->
+                <div class="accordion-item bg-white rounded-lg shadow-md">
+                    <h3 class="accordion-header">
+                        <button type="button"
+                            class="accordion-toggle flex justify-between items-center w-full p-5 font-semibold text-left text-gray-800 dark:text-white hover:bg-gray-100 dark:hover:bg-gray-800 rounded-t-lg">
+                            <span>Objetivo da Disciplina</span>
+                            <svg class="w-4 h-4 shrink-0 transition-transform duration-300" fill="none"
+                                stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M19 9l-7 7-7-7"></path>
+                            </svg>
+                        </button>
+                    </h3>
+                    <div class="accordion-content hidden p-5 border-t dark:border-gray-700">
+                        <p class="text-gray-600 dark:text-gray-400">Solucionar problemas utilizando a lógica de
+                            programação e a implementação de programas por meio de uma linguagem de programação.</p>
+                    </div>
+                </div>
+
+                <!-- Item: Metodologia -->
+                <div class="accordion-item bg-white rounded-lg shadow-md">
+                    <h3 class="accordion-header">
+                        <button type="button"
+                            class="accordion-toggle flex justify-between items-center w-full p-5 font-semibold text-left text-gray-800 dark:text-white hover:bg-gray-100 dark:hover:bg-gray-800">
+                            <span>Metodologia</span>
+                            <svg class="w-4 h-4 shrink-0 transition-transform duration-300" fill="none"
+                                stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M19 9l-7 7-7-7"></path>
+                            </svg>
+                        </button>
+                    </h3>
+                    <div class="accordion-content hidden p-5 border-t dark:border-gray-700">
+                        <p class="text-gray-600 dark:text-gray-400">Prática de Laboratório.</p>
+                    </div>
+                </div>
+
+                <!-- Item: Critérios de Avaliação -->
+                <div class="accordion-item bg-white rounded-lg shadow-md">
+                    <h3 class="accordion-header">
+                        <button type="button"
+                            class="accordion-toggle flex justify-between items-center w-full p-5 font-semibold text-left text-gray-800 dark:text-white hover:bg-gray-100 dark:hover:bg-gray-800">
+                            <span>Critérios de Avaliação</span>
+                            <svg class="w-4 h-4 shrink-0 transition-transform duration-300" fill="none"
+                                stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M19 9l-7 7-7-7"></path>
+                            </svg>
+                        </button>
+                    </h3>
+                    <div class="accordion-content hidden p-5 border-t dark:border-gray-700">
+                        <p class="text-gray-600 dark:text-gray-400 mb-2"><strong>Fórmula:</strong> (P1 * 0.35 + P2 *
+                            0.35 + P3 * 0.3)</p>
+                        <ul class="list-disc list-inside text-gray-600 dark:text-gray-400 space-y-1">
+                            <li><strong>P1:</strong> Avaliação 1</li>
+                            <li><strong>P2:</strong> Avaliação 2</li>
+                            <li><strong>P3:</strong> Atividade em Equipe - Aprendizagem baseada em projetos (ABP)</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Item: Carga Horária -->
+                <div class="accordion-item bg-white rounded-lg shadow-md">
+                    <h3 class="accordion-header">
+                        <button type="button"
+                            class="accordion-toggle flex justify-between items-center w-full p-5 font-semibold text-left text-gray-800 dark:text-white hover:bg-gray-100 dark:hover:bg-gray-800">
+                            <span>Carga Horária</span>
+                            <svg class="w-4 h-4 shrink-0 transition-transform duration-300" fill="none"
+                                stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M19 9l-7 7-7-7"></path>
+                            </svg>
+                        </button>
+                    </h3>
+                    <div class="accordion-content hidden p-5 border-t dark:border-gray-700">
+                        <ul class="list-disc list-inside text-gray-600 dark:text-gray-400 space-y-1">
+                            <li><strong>Semanal:</strong> 4 horas</li>
+                            <li><strong>Teórica:</strong> 2 horas</li>
+                            <li><strong>Prática:</strong> 2 horas</li>
+                            <li><strong>Semestral:</strong> 80 horas</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Item: Referências Bibliográficas -->
+                <div class="accordion-item bg-white rounded-lg shadow-md">
+                    <h3 class="accordion-header">
+                        <button type="button"
+                            class="accordion-toggle flex justify-between items-center w-full p-5 font-semibold text-left text-gray-800 dark:text-white hover:bg-gray-100 dark:hover:bg-gray-800 rounded-b-lg">
+                            <span>Referências Bibliográficas</span>
+                            <svg class="w-4 h-4 shrink-0 transition-transform duration-300" fill="none"
+                                stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M19 9l-7 7-7-7"></path>
+                            </svg>
+                        </button>
+                    </h3>
+                    <div class="accordion-content hidden p-5 border-t dark:border-gray-700">
+                        <h4 class="font-semibold mb-2 dark:text-white">Bibliografia Básica</h4>
+                        <ul class="list-disc list-inside text-gray-600 dark:text-gray-400 space-y-1 mb-4">
+                            <li>LOPES, A; GARCIA, G. Introdução à Programação - 500 Algoritmos. Campus, 2002.</li>
+                            <li>DAMAS, L. M. D. Linguagem C. LTC, 2007.</li>
+                            <li>ASCENCIO, A. F. G.; DE CAMPOS, E. A. V. Fundamentos da programação de computadores.
+                                Pearson, 2008.</li>
+                        </ul>
+                        <h4 class="font-semibold mb-2 dark:text-white">Bibliografia Complementar</h4>
+                        <ul class="list-disc list-inside text-gray-600 dark:text-gray-400 space-y-1">
+                            <li>ZIVIANI, Nivio. Projeto de Algoritmos com Implementações em Pascal e C. 2.ed. Thomson
+                                Pioneira, 2004.</li>
+                            <li>FORBELLONE, L. V., EBERSPACHER, H. F. Lógica de Programação: a construção de algoritmos
+                                e estruturas de dados. Prentice Hall, 2005.</li>
+                        </ul>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+        <!-- FIM DA NOVA SEÇÃO -->
     </main>
 
     <!-- Footer (Reutilizado) -->
@@ -104,4 +296,5 @@
 
     <script src="script.js"></script>
 </body>
+
 </html>
