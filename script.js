@@ -1,8 +1,4 @@
-// script.js
-
 document.addEventListener('DOMContentLoaded', () => {
-
-    // --- LÓGICA PARA O TEMA (DARK MODE) ---
     const themeToggleBtn = document.getElementById('theme-toggle');
     const themeToggleDarkIcon = document.getElementById('theme-toggle-dark-icon');
     const themeToggleLightIcon = document.getElementById('theme-toggle-light-icon');
@@ -19,8 +15,8 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     };
 
-    const isDarkModePreferred = localStorage.getItem('color-theme') === 'dark' || 
-                                (!('color-theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    const isDarkModePreferred = localStorage.getItem('color-theme') === 'dark' ||
+        (!('color-theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches);
 
     applyTheme(isDarkModePreferred);
 
@@ -30,16 +26,20 @@ document.addEventListener('DOMContentLoaded', () => {
         applyTheme(isDark);
     });
 
-    // --- LÓGICA PARA O ACCORDION (NOVO) ---
     const accordionToggles = document.querySelectorAll('.accordion-toggle');
 
-    accordionToggles.forEach(button => {
+    accordionToggles.forEach((button) => {
         button.addEventListener('click', () => {
-            const content = button.parentElement.nextElementSibling;
-            const icon = button.querySelector('svg');
+            const item = button.closest('.accordion-item');
+            const isActive = item.classList.contains('active');
 
-            content.classList.toggle('hidden');
-            icon.classList.toggle('rotate-180');
+            document.querySelectorAll('.accordion-item').forEach((entry) => {
+                entry.classList.remove('active');
+            });
+
+            if (!isActive) {
+                item.classList.add('active');
+            }
         });
     });
 });
