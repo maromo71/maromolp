@@ -3,174 +3,591 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Materiais e informações da disciplina Linguagem de Programação I da Fatec, Centro Paula Souza.">
-    <meta name="theme-color" content="#B20000">
-    <title>Linguagem de Programação I | Fatec</title>
+    <meta name="description" content="Portal da disciplina Linguagem de Programação I (ISO C11) da Fatec Mogi Mirim, Centro Paula Souza.">
+    <meta name="theme-color" content="#003F4B">
+    <title>Portal LP I — Fatec Mogi Mirim | Centro Paula Souza</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Roboto+Slab:wght@400;500;700;800&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
     <script src="script.js" defer></script>
 </head>
 <body>
-    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+    <a class="skip-link" href="#top">Pular para o conteúdo principal</a>
+    <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
 
-    <div class="government-bar">
-        Governo do Estado de São Paulo
-    </div>
-
-    <div class="accessibility-bar" aria-label="Opções de acessibilidade">
-        <span class="institution-name">Centro Paula Souza <span aria-hidden="true">|</span> Fatec</span>
-        <div class="accessibility-controls">
-            <button type="button" id="font-decrease" aria-label="Diminuir tamanho do texto">A−</button>
-            <button type="button" id="font-increase" aria-label="Aumentar tamanho do texto">A+</button>
-            <button type="button" id="contrast-toggle" aria-pressed="false">Alto contraste</button>
+    <!-- Barra Institucional Superior -->
+    <div class="cps-topbar">
+        <div class="container cps-topbar-inner">
+            <span>Centro Paula Souza • Governo do Estado de São Paulo</span>
+            <span>Fatec Mogi Mirim • LP I (C11)</span>
         </div>
     </div>
+    <div class="cps-ribbon" aria-hidden="true"></div>
 
-    <header class="site-header">
-        <div class="container header-content">
-            <a class="brand" href="#inicio" aria-label="Linguagem de Programação I — início">
-                <span class="brand-kicker">Fatec • Centro Paula Souza</span>
-                <span class="brand-title">Linguagem de Programação I</span>
+    <!-- Cabeçalho Sticky com Glassmorphism -->
+    <header class="site-header" id="site-header">
+        <div class="container nav-bar">
+            <a class="brand" href="#top" aria-label="Linguagem de Programação I — início">
+                <div class="brand-logo-wrap" aria-hidden="true">
+                    <span class="brand-badge brand-badge-fatec">Fatec</span>
+                    <span class="brand-badge brand-badge-cps">CPS</span>
+                </div>
+                <div class="brand-text">
+                    <span class="eyebrow">FATEC MOGI MIRIM</span>
+                    <span class="brand-title">Linguagem de Programação I</span>
+                </div>
             </a>
-            <nav aria-label="Navegação principal">
-                <a href="#conteudos">Conteúdos</a>
+
+            <nav class="nav-links" aria-label="Navegação principal">
+                <a href="#pilares">Fundamentos</a>
                 <a href="#materiais">Materiais</a>
-                <a href="#disciplina">Disciplina</a>
+                <a href="#ambiente">Ambiente &amp; Quiz</a>
+                <a href="#informacoes">Informações</a>
             </nav>
+
+            <div class="header-actions">
+                <div class="font-controls" role="group" aria-label="Tamanho do texto">
+                    <button type="button" class="icon-btn" id="font-decrease" aria-label="Diminuir tamanho do texto" title="Diminuir texto">A−</button>
+                    <button type="button" class="icon-btn" id="font-increase" aria-label="Aumentar tamanho do texto" title="Aumentar texto">A+</button>
+                </div>
+                <button type="button" class="icon-btn theme-toggle" id="contrast-toggle" aria-pressed="false" aria-label="Alternar alto contraste" title="Alto contraste">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18Z" fill="currentColor"/></svg>
+                </button>
+                <button type="button" class="icon-btn theme-toggle" id="theme-toggle" aria-label="Alternar modo escuro" title="Alternar tema">
+                    <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                    <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+                </button>
+                <button type="button" class="icon-btn mobile-menu-toggle" id="mobile-menu-toggle" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Abrir menu">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+                </button>
+            </div>
         </div>
     </header>
 
-    <main id="conteudo" class="container">
-        <section id="inicio" class="hero" aria-labelledby="hero-title">
-            <div>
-                <p class="eyebrow">Programação em C • ISO C11</p>
+    <!-- Gaveta Mobile -->
+    <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
+    <aside class="mobile-drawer" id="mobile-drawer" aria-label="Menu móvel" hidden>
+        <div class="drawer-header">
+            <span class="drawer-title">Menu</span>
+            <button type="button" class="icon-btn" id="drawer-close" aria-label="Fechar menu">✕</button>
+        </div>
+        <nav class="drawer-links">
+            <a href="#pilares">Fundamentos de C11</a>
+            <a href="#materiais">Materiais em PDF</a>
+            <a href="#ambiente">Ambiente &amp; Quiz</a>
+            <a href="#informacoes">Dados da Disciplina</a>
+            <a href="#simulador">Simulador de Média</a>
+        </nav>
+    </aside>
+
+    <main id="top" class="container">
+        <!-- Seção Hero -->
+        <section class="hero" aria-labelledby="hero-title">
+            <div class="hero-content">
+                <span class="pill">Programação em C • ISO C11</span>
                 <h1 id="hero-title">Aprenda C com fundamentos, prática e padrões seguros.</h1>
                 <p class="hero-copy">
-                    Acompanhe os dez módulos da disciplina, do primeiro programa em C
-                    à persistência de dados em arquivos.
+                    Acompanhe os dez módulos da disciplina de Linguagem de Programação I, do primeiro programa em C à persistência de dados em arquivos texto e binário.
                 </p>
-                <a class="button" href="#materiais">Consultar materiais</a>
-            </div>
-            <aside class="hero-summary" aria-label="Resumo da disciplina">
-                <h2>Trilha da disciplina</h2>
-                <ul>
-                    <li>10 módulos de conteúdo</li>
-                    <li>80 horas-aula</li>
-                    <li>P1 40% • P2 40% • PIN 20%</li>
-                </ul>
-            </aside>
-        </section>
-
-        <section id="conteudos" class="section" aria-labelledby="content-title">
-            <div class="section-heading">
-                <p class="eyebrow">Do básico ao aplicado</p>
-                <h2 id="content-title">Conteúdos da disciplina</h2>
-                <p>Uma sequência progressiva de conceitos e práticas em C11.</p>
-            </div>
-
-            <div class="topic-grid">
-                <article class="topic-card"><h3>Fundamentos de C11</h3><p>História, compilação, estrutura de programas, saída e sequências de escape.</p></article>
-                <article class="topic-card"><h3>Tipos e entrada segura</h3><p>Variáveis, tipos, memória, <code>scanf</code>, <code>sizeof</code> e caracteres.</p></article>
-                <article class="topic-card"><h3>Decisão</h3><p>Lógica booleana, <code>if</code>, ternário e <code>switch</code>.</p></article>
-                <article class="topic-card"><h3>Repetição</h3><p><code>for</code>, <code>while</code>, <code>do..while</code>, <code>break</code> e <code>continue</code>.</p></article>
-                <article class="topic-card"><h3>Vetores, matrizes e strings</h3><p>Memória contígua, percursos, strings e leitura com <code>fgets</code>.</p></article>
-                <article class="topic-card"><h3>Funções e modularização</h3><p>Parâmetros, ponteiros, protótipos e arquivos <code>.h</code>/<code>.c</code>.</p></article>
-                <article class="topic-card"><h3>Recursividade</h3><p>Caso base, convergência e rastreamento da call stack.</p></article>
-                <article class="topic-card"><h3>Ponteiros</h3><p>Endereços, desreferência, aritmética e strings via ponteiros.</p></article>
-                <article class="topic-card"><h3>Structs e alocação dinâmica</h3><p>Registros, TAD, <code>malloc</code>, <code>free</code> e projeto da livraria.</p></article>
-                <article class="topic-card"><h3>Arquivos e persistência</h3><p>Streams, <code>FILE *</code>, leitura e gravação em texto e binário.</p></article>
-            </div>
-        </section>
-
-        <section id="materiais" class="section" aria-labelledby="materials-title">
-            <div class="section-heading">
-                <p class="eyebrow">PDFs locais</p>
-                <h2 id="materials-title">Materiais por módulo</h2>
-                <p>Os arquivos abrem em uma nova aba. Os PDFs devem estar na pasta <code>materiais</code>.</p>
+                <div class="hero-actions">
+                    <a class="btn btn-primary" href="#materiais">Explorar materiais</a>
+                    <a class="btn btn-secondary" href="#simulador">Simular média</a>
+                </div>
+                <div class="hero-stats" aria-label="Resumo quantitativo da disciplina">
+                    <div class="stat-card">
+                        <strong>10</strong>
+                        <span>Materiais em PDF</span>
+                    </div>
+                    <div class="stat-card">
+                        <strong>4</strong>
+                        <span>Eixos de C11</span>
+                    </div>
+                    <div class="stat-card">
+                        <strong>80h</strong>
+                        <span>Carga horária</span>
+                    </div>
+                    <div class="stat-card">
+                        <strong id="hero-studied-count">0/10</strong>
+                        <span>Estudados</span>
+                    </div>
+                </div>
             </div>
 
-            <div class="materials-grid">
-                <a class="material-card" href="materiais/LP_001.pdf" target="_blank" rel="noopener">
-                    <span class="module-number">LP_001</span><h3>Introdução à linguagem C11</h3>
-                    <p>Histórico, compilação, anatomia do programa, <code>printf</code> e escapes.</p><span class="pdf-link">Abrir PDF <span aria-hidden="true">↗</span></span>
-                </a>
-                <a class="material-card" href="materiais/LP_002.pdf" target="_blank" rel="noopener">
-                    <span class="module-number">LP_002</span><h3>Tipos, variáveis e E/S segura</h3>
-                    <p>Tipos C11, memória, entrada validada, <code>sizeof</code> e <code>char</code>.</p><span class="pdf-link">Abrir PDF <span aria-hidden="true">↗</span></span>
-                </a>
-                <a class="material-card" href="materiais/LP_003.pdf" target="_blank" rel="noopener">
-                    <span class="module-number">LP_003</span><h3>Estruturas de controle e decisão</h3>
-                    <p>Blocos, operadores lógicos, <code>if..else</code>, ternário e <code>switch</code>.</p><span class="pdf-link">Abrir PDF <span aria-hidden="true">↗</span></span>
-                </a>
-                <a class="material-card" href="materiais/LP_004.pdf" target="_blank" rel="noopener">
-                    <span class="module-number">LP_004</span><h3>Estruturas de repetição</h3>
-                    <p>Laços <code>for</code>, <code>while</code>, <code>do..while</code>, <code>break</code> e <code>continue</code>.</p><span class="pdf-link">Abrir PDF <span aria-hidden="true">↗</span></span>
-                </a>
-                <a class="material-card" href="materiais/LP_005.pdf" target="_blank" rel="noopener">
-                    <span class="module-number">LP_005</span><h3>Vetores, matrizes e strings seguras</h3>
-                    <p>Estruturas homogêneas, row-major, <code>fgets</code> e <code>string.h</code>.</p><span class="pdf-link">Abrir PDF <span aria-hidden="true">↗</span></span>
-                </a>
-                <a class="material-card" href="materiais/LP_006.pdf" target="_blank" rel="noopener">
-                    <span class="module-number">LP_006</span><h3>Funções e modularização</h3>
-                    <p>Parâmetros, passagem por valor/referência, protótipos e módulos.</p><span class="pdf-link">Abrir PDF <span aria-hidden="true">↗</span></span>
-                </a>
-                <a class="material-card" href="materiais/LP_007.pdf" target="_blank" rel="noopener">
-                    <span class="module-number">LP_007</span><h3>Funções recursivas</h3>
-                    <p>Decomposição de problemas, call stack e caso base seguro.</p><span class="pdf-link">Abrir PDF <span aria-hidden="true">↗</span></span>
-                </a>
-                <a class="material-card" href="materiais/LP_008.pdf" target="_blank" rel="noopener">
-                    <span class="module-number">LP_008</span><h3>Ponteiros e aritmética de memória</h3>
-                    <p>Endereços, operadores <code>&amp;</code> e <code>*</code>, strings e aritmética.</p><span class="pdf-link">Abrir PDF <span aria-hidden="true">↗</span></span>
-                </a>
-                <a class="material-card" href="materiais/LP_009.pdf" target="_blank" rel="noopener">
-                    <span class="module-number">LP_009</span><h3>Structs e alocação dinâmica</h3>
-                    <p><code>struct</code>, <code>typedef</code>, TAD, <code>malloc</code>/<code>free</code> e PBL Livraria.</p><span class="pdf-link">Abrir PDF <span aria-hidden="true">↗</span></span>
-                </a>
-                <a class="material-card" href="materiais/LP_010.pdf" target="_blank" rel="noopener">
-                    <span class="module-number">LP_010</span><h3>Arquivos e persistência em C11</h3>
-                    <p><code>FILE *</code>, texto/binário, linha de comando e TAD Aluno.</p><span class="pdf-link">Abrir PDF <span aria-hidden="true">↗</span></span>
-                </a>
+            <div class="hero-panel">
+                <div class="ide-card">
+                    <div class="ide-header">
+                        <div class="ide-dots" aria-hidden="true">
+                            <span></span><span></span><span></span>
+                        </div>
+                        <div class="ide-tabs" role="tablist" aria-label="Visualização do painel">
+                            <button type="button" class="ide-tab active" role="tab" aria-selected="true" aria-controls="tab-resumo" id="btn-tab-resumo">Resumo</button>
+                            <button type="button" class="ide-tab" role="tab" aria-selected="false" aria-controls="tab-codigo" id="btn-tab-codigo">main.c</button>
+                        </div>
+                    </div>
+
+                    <div class="ide-body">
+                        <div class="ide-tag">ISO C11 • gcc -Wall -Wextra -pedantic</div>
+
+                        <div class="ide-panel" id="tab-resumo" role="tabpanel" aria-labelledby="btn-tab-resumo">
+                            <h2>Resumo da disciplina</h2>
+                            <ul class="ide-list">
+                                <li>10 módulos progressivos (<code>LP_001</code> a <code>LP_010</code>)</li>
+                                <li>Padrão seguro: <code>fgets</code>, validação e liberação de memória</li>
+                                <li>Modularização com arquivos <code>.h</code> / <code>.c</code> e TAD</li>
+                                <li>Avaliação: P1 40% • P2 40% • PIN 20%</li>
+                            </ul>
+                        </div>
+
+                        <div class="ide-panel" id="tab-codigo" role="tabpanel" aria-labelledby="btn-tab-codigo" hidden>
+                            <div class="code-toolbar">
+                                <span class="code-filename">main.c</span>
+                                <button type="button" class="copy-code-btn" id="copy-code-btn">Copiar</button>
+                            </div>
+                            <pre class="mini-code"><code id="hero-code">#include &lt;stdio.h&gt;
+
+int main(void) {
+    const char *curso = "Fatec - LP I";
+    int modulos = 10;
+
+    printf("%s | %d modulos em ISO C11\n",
+           curso, modulos);
+    return 0;
+}</code></pre>
+                        </div>
+                    </div>
+                </div>
             </div>
         </section>
 
-        <section id="disciplina" class="section" aria-labelledby="discipline-title">
+        <!-- Seção 1: 4 Eixos / Flip-cards -->
+        <section id="pilares" class="section-block" aria-labelledby="pilares-title">
             <div class="section-heading">
-                <p class="eyebrow">Informações acadêmicas</p>
-                <h2 id="discipline-title">Sobre a disciplina</h2>
+                <span class="pill">Fundamentos</span>
+                <h2 id="pilares-title">Os 4 eixos da linguagem C11</h2>
+                <p>Toque ou clique nos cards para revisar os conceitos-chave de cada etapa da disciplina.</p>
             </div>
 
-            <div class="facts-grid">
-                <article class="fact-card"><h3>Instituição</h3><p>Fatec • Centro Paula Souza</p></article>
-                <article class="fact-card"><h3>Disciplina</h3><p>Linguagem de Programação I — 80 horas-aula</p></article>
-                <article class="fact-card"><h3>Docente</h3><p>Prof. Me. Marcos Roberto de Moraes [Maromo]</p></article>
-                <article class="fact-card"><h3>Padrão de compilação</h3><p><code>gcc -std=c11 -Wall -Wextra -pedantic</code></p></article>
+            <div class="pillars-grid">
+                <button type="button" class="flip-card" aria-pressed="false">
+                    <span class="flip-card-inner">
+                        <span class="flip-face flip-front">
+                            <span class="pillar-icon" aria-hidden="true">01</span>
+                            <h3>Base &amp; Controle</h3>
+                            <p>Compilação, tipos seguros, decisões e laços.</p>
+                            <span class="flip-hint">Toque para virar</span>
+                        </span>
+                        <span class="flip-face flip-back">
+                            <h3>LP_001 a LP_004</h3>
+                            <p>Anatomia do programa C11, <code>printf</code>, <code>scanf</code> validado, <code>sizeof</code>, <code>if..else</code>, <code>switch</code>, <code>for</code>, <code>while</code> e <code>do..while</code>.</p>
+                            <span class="flip-hint">Voltar</span>
+                        </span>
+                    </span>
+                </button>
+
+                <button type="button" class="flip-card" aria-pressed="false">
+                    <span class="flip-card-inner">
+                        <span class="flip-face flip-front">
+                            <span class="pillar-icon" aria-hidden="true">02</span>
+                            <h3>Memória &amp; Strings</h3>
+                            <p>Vetores, matrizes contíguas e leitura segura.</p>
+                            <span class="flip-hint">Toque para virar</span>
+                        </span>
+                        <span class="flip-face flip-back">
+                            <h3>LP_005</h3>
+                            <p>Estruturas homogêneas em ordem <em>row-major</em>, strings terminadas em <code>'\0'</code>, leitura com <code>fgets</code> e funções de <code>string.h</code>.</p>
+                            <span class="flip-hint">Voltar</span>
+                        </span>
+                    </span>
+                </button>
+
+                <button type="button" class="flip-card" aria-pressed="false">
+                    <span class="flip-card-inner">
+                        <span class="flip-face flip-front">
+                            <span class="pillar-icon" aria-hidden="true">03</span>
+                            <h3>Funções &amp; Ponteiros</h3>
+                            <p>Modularização, recursão e endereços de memória.</p>
+                            <span class="flip-hint">Toque para virar</span>
+                        </span>
+                        <span class="flip-face flip-back">
+                            <h3>LP_006 a LP_008</h3>
+                            <p>Protótipos e arquivos <code>.h</code>/<code>.c</code>, rastreamento da <em>call stack</em>, operadores <code>&amp;</code> e <code>*</code> e aritmética de ponteiros.</p>
+                            <span class="flip-hint">Voltar</span>
+                        </span>
+                    </span>
+                </button>
+
+                <button type="button" class="flip-card" aria-pressed="false">
+                    <span class="flip-card-inner">
+                        <span class="flip-face flip-front">
+                            <span class="pillar-icon" aria-hidden="true">04</span>
+                            <h3>TAD &amp; Persistência</h3>
+                            <p>Structs, memória dinâmica e arquivos.</p>
+                            <span class="flip-hint">Toque para virar</span>
+                        </span>
+                        <span class="flip-face flip-back">
+                            <h3>LP_009 a LP_010</h3>
+                            <p><code>struct</code>, <code>typedef</code>, <code>malloc</code>/<code>free</code>, projeto PBL Livraria, <code>FILE *</code>, texto/binário e TAD Aluno.</p>
+                            <span class="flip-hint">Voltar</span>
+                        </span>
+                    </span>
+                </button>
+            </div>
+        </section>
+
+        <!-- Seção 2: Materiais por Módulo -->
+        <section id="materiais" class="section-block" aria-labelledby="materials-title">
+            <div class="section-heading">
+                <span class="pill">Materiais</span>
+                <h2 id="materials-title">Conteúdo organizado por módulo</h2>
+                <p>Os arquivos abrem em uma nova aba. Certifique-se de manter os PDFs na pasta <code>materiais/</code>.</p>
             </div>
 
-            <div class="evaluation">
-                <h3>Avaliação do semestre</h3>
-                <p class="formula">Média final = P1 × 0,40 + P2 × 0,40 + PIN × 0,20</p>
-                <p>P1: LP_001–LP_005 • P2: LP_006–LP_010 • PIN: projeto interdisciplinar.</p>
+            <!-- Card de Progresso -->
+            <div class="progress-card">
+                <div class="progress-top">
+                    <div>
+                        <strong id="progress-label">0 de 10 materiais concluídos</strong>
+                        <span class="progress-sub">Seu progresso fica salvo automaticamente neste navegador.</span>
+                    </div>
+                    <div class="progress-actions">
+                        <span class="progress-percent" id="progress-percent">0%</span>
+                        <button type="button" class="btn-link" id="reset-progress">Limpar progresso</button>
+                    </div>
+                </div>
+                <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-bar-container">
+                    <div class="progress-fill" id="progress-fill"></div>
+                </div>
             </div>
 
-            <details class="references">
-                <summary>Referências bibliográficas</summary>
-                <ul>
-                    <li>DAMAS, L. M. D. <cite>Linguagem C</cite>. Rio de Janeiro: LTC, 2007.</li>
-                    <li>SCHILDT, Herbert. <cite>C Completo e Total</cite>. 3. ed. São Paulo: Pearson, 1997.</li>
-                    <li>ISO/IEC 9899:2011. <cite>Programming languages — C (C11 Standard)</cite>. Genebra: ISO, 2011.</li>
-                </ul>
-            </details>
+            <!-- Busca e Filtros -->
+            <div class="materials-toolbar">
+                <div class="search-wrap">
+                    <label for="material-search" class="sr-only">Buscar material por assunto ou código</label>
+                    <input type="search" id="material-search" class="search-input" placeholder="Buscar por assunto (ex.: ponteiros, fgets, struct, LP_008)...">
+                </div>
+                <div class="filter-row">
+                    <div class="filter-chips" role="group" aria-label="Filtrar materiais por unidade">
+                        <button type="button" class="filter-chip active" data-filter="all">Todos (10)</button>
+                        <button type="button" class="filter-chip" data-filter="base">Base &amp; Controle (01–04)</button>
+                        <button type="button" class="filter-chip" data-filter="memoria">Memória &amp; Funções (05–07)</button>
+                        <button type="button" class="filter-chip" data-filter="avancado">Ponteiros &amp; Arquivos (08–10)</button>
+                    </div>
+                    <span class="materials-count" id="materials-count">Exibindo 10 de 10 materiais</span>
+                </div>
+            </div>
+
+            <!-- Grade de Materiais -->
+            <div class="materials-grid" id="materials-grid">
+                <article class="material-card" data-id="LP_001" data-category="base" data-search="lp_001 introducao linguagem c11 historico compilacao anatomia programa printf escapes">
+                    <div class="material-card-head">
+                        <span class="module-badge">01</span>
+                        <span class="material-tag">Base &amp; Controle</span>
+                    </div>
+                    <h3>LP_001 — Introdução à linguagem C11</h3>
+                    <p>Histórico, compilação, anatomia do programa, <code>printf</code> e sequências de escape.</p>
+                    <div class="material-card-actions">
+                        <a class="btn btn-primary btn-sm" href="materiais/LP_001.pdf" target="_blank" rel="noopener">Abrir PDF ↗</a>
+                        <button type="button" class="study-toggle" aria-pressed="false" data-module="LP_001">Marcar estudado</button>
+                    </div>
+                </article>
+
+                <article class="material-card" data-id="LP_002" data-category="base" data-search="lp_002 tipos variaveis e/s entrada saida segura scanf sizeof char memoria">
+                    <div class="material-card-head">
+                        <span class="module-badge">02</span>
+                        <span class="material-tag">Base &amp; Controle</span>
+                    </div>
+                    <h3>LP_002 — Tipos, variáveis e E/S segura</h3>
+                    <p>Tipos C11, memória, entrada validada, <code>scanf</code>, <code>sizeof</code> e <code>char</code>.</p>
+                    <div class="material-card-actions">
+                        <a class="btn btn-primary btn-sm" href="materiais/LP_002.pdf" target="_blank" rel="noopener">Abrir PDF ↗</a>
+                        <button type="button" class="study-toggle" aria-pressed="false" data-module="LP_002">Marcar estudado</button>
+                    </div>
+                </article>
+
+                <article class="material-card" data-id="LP_003" data-category="base" data-search="lp_003 estruturas controle decisao blocos operadores logicos if else ternario switch">
+                    <div class="material-card-head">
+                        <span class="module-badge">03</span>
+                        <span class="material-tag">Base &amp; Controle</span>
+                    </div>
+                    <h3>LP_003 — Estruturas de controle e decisão</h3>
+                    <p>Blocos, operadores lógicos, <code>if..else</code>, ternário e <code>switch</code>.</p>
+                    <div class="material-card-actions">
+                        <a class="btn btn-primary btn-sm" href="materiais/LP_003.pdf" target="_blank" rel="noopener">Abrir PDF ↗</a>
+                        <button type="button" class="study-toggle" aria-pressed="false" data-module="LP_003">Marcar estudado</button>
+                    </div>
+                </article>
+
+                <article class="material-card" data-id="LP_004" data-category="base" data-search="lp_004 estruturas repeticao lacos for while do break continue">
+                    <div class="material-card-head">
+                        <span class="module-badge">04</span>
+                        <span class="material-tag">Base &amp; Controle</span>
+                    </div>
+                    <h3>LP_004 — Estruturas de repetição</h3>
+                    <p>Laços <code>for</code>, <code>while</code>, <code>do..while</code>, <code>break</code> e <code>continue</code>.</p>
+                    <div class="material-card-actions">
+                        <a class="btn btn-primary btn-sm" href="materiais/LP_004.pdf" target="_blank" rel="noopener">Abrir PDF ↗</a>
+                        <button type="button" class="study-toggle" aria-pressed="false" data-module="LP_004">Marcar estudado</button>
+                    </div>
+                </article>
+
+                <article class="material-card" data-id="LP_005" data-category="memoria" data-search="lp_005 vetores matrizes strings seguras row-major fgets string.h">
+                    <div class="material-card-head">
+                        <span class="module-badge">05</span>
+                        <span class="material-tag">Memória &amp; Funções</span>
+                    </div>
+                    <h3>LP_005 — Vetores, matrizes e strings seguras</h3>
+                    <p>Estruturas homogêneas, <em>row-major</em>, <code>fgets</code> e <code>string.h</code>.</p>
+                    <div class="material-card-actions">
+                        <a class="btn btn-primary btn-sm" href="materiais/LP_005.pdf" target="_blank" rel="noopener">Abrir PDF ↗</a>
+                        <button type="button" class="study-toggle" aria-pressed="false" data-module="LP_005">Marcar estudado</button>
+                    </div>
+                </article>
+
+                <article class="material-card" data-id="LP_006" data-category="memoria" data-search="lp_006 funcoes modularizacao parametros valor referencia prototipos modulos .h .c">
+                    <div class="material-card-head">
+                        <span class="module-badge">06</span>
+                        <span class="material-tag">Memória &amp; Funções</span>
+                    </div>
+                    <h3>LP_006 — Funções e modularização</h3>
+                    <p>Parâmetros, passagem por valor/referência, protótipos e arquivos <code>.h</code>/<code>.c</code>.</p>
+                    <div class="material-card-actions">
+                        <a class="btn btn-primary btn-sm" href="materiais/LP_006.pdf" target="_blank" rel="noopener">Abrir PDF ↗</a>
+                        <button type="button" class="study-toggle" aria-pressed="false" data-module="LP_006">Marcar estudado</button>
+                    </div>
+                </article>
+
+                <article class="material-card" data-id="LP_007" data-category="memoria" data-search="lp_007 funcoes recursivas recursividade decomposicao call stack caso base">
+                    <div class="material-card-head">
+                        <span class="module-badge">07</span>
+                        <span class="material-tag">Memória &amp; Funções</span>
+                    </div>
+                    <h3>LP_007 — Funções recursivas</h3>
+                    <p>Decomposição de problemas, convergência, <em>call stack</em> e caso base seguro.</p>
+                    <div class="material-card-actions">
+                        <a class="btn btn-primary btn-sm" href="materiais/LP_007.pdf" target="_blank" rel="noopener">Abrir PDF ↗</a>
+                        <button type="button" class="study-toggle" aria-pressed="false" data-module="LP_007">Marcar estudado</button>
+                    </div>
+                </article>
+
+                <article class="material-card" data-id="LP_008" data-category="avancado" data-search="lp_008 ponteiros aritmetica memoria enderecos desreferencia strings">
+                    <div class="material-card-head">
+                        <span class="module-badge">08</span>
+                        <span class="material-tag">Ponteiros &amp; Arquivos</span>
+                    </div>
+                    <h3>LP_008 — Ponteiros e aritmética de memória</h3>
+                    <p>Endereços, operadores <code>&amp;</code> e <code>*</code>, strings e aritmética de ponteiros.</p>
+                    <div class="material-card-actions">
+                        <a class="btn btn-primary btn-sm" href="materiais/LP_008.pdf" target="_blank" rel="noopener">Abrir PDF ↗</a>
+                        <button type="button" class="study-toggle" aria-pressed="false" data-module="LP_008">Marcar estudado</button>
+                    </div>
+                </article>
+
+                <article class="material-card" data-id="LP_009" data-category="avancado" data-search="lp_009 structs alocacao dinamica typedef tad malloc free pbl livraria">
+                    <div class="material-card-head">
+                        <span class="module-badge">09</span>
+                        <span class="material-tag">Ponteiros &amp; Arquivos</span>
+                    </div>
+                    <h3>LP_009 — Structs e alocação dinâmica</h3>
+                    <p><code>struct</code>, <code>typedef</code>, TAD, <code>malloc</code>/<code>free</code> e projeto PBL Livraria.</p>
+                    <div class="material-card-actions">
+                        <a class="btn btn-primary btn-sm" href="materiais/LP_009.pdf" target="_blank" rel="noopener">Abrir PDF ↗</a>
+                        <button type="button" class="study-toggle" aria-pressed="false" data-module="LP_009">Marcar estudado</button>
+                    </div>
+                </article>
+
+                <article class="material-card" data-id="LP_010" data-category="avancado" data-search="lp_010 arquivos persistencia c11 file streams texto binario linha comando tad aluno">
+                    <div class="material-card-head">
+                        <span class="module-badge">10</span>
+                        <span class="material-tag">Ponteiros &amp; Arquivos</span>
+                    </div>
+                    <h3>LP_010 — Arquivos e persistência em C11</h3>
+                    <p>Streams, <code>FILE *</code>, leitura e gravação em texto/binário e TAD Aluno.</p>
+                    <div class="material-card-actions">
+                        <a class="btn btn-primary btn-sm" href="materiais/LP_010.pdf" target="_blank" rel="noopener">Abrir PDF ↗</a>
+                        <button type="button" class="study-toggle" aria-pressed="false" data-module="LP_010">Marcar estudado</button>
+                    </div>
+                </article>
+            </div>
+            <p class="empty-state" id="empty-materials" hidden>Nenhum material encontrado para o filtro ou busca selecionada.</p>
+        </section>
+
+        <!-- Seção 3: Ambiente C11 e Quiz Interativo -->
+        <section id="ambiente" class="section-block" aria-labelledby="ambiente-title">
+            <div class="section-heading">
+                <span class="pill">Prática</span>
+                <h2 id="ambiente-title">Ambiente C11 e desafio interativo</h2>
+                <p>Configure o compilador no padrão da disciplina e teste seus conhecimentos com o quiz rápido.</p>
+            </div>
+
+            <div class="setup-grid">
+                <article class="setup-card">
+                    <h3>GCC / MinGW-w64 (ISO C11)</h3>
+                    <p>Compile sempre com avisos rigorosos ativados para detectar problemas antes da execução.</p>
+                    <code class="cmd-box">gcc -std=c11 -Wall -Wextra -pedantic main.c -o app</code>
+                </article>
+                <article class="setup-card">
+                    <h3>Visual Studio Code + C/C++</h3>
+                    <p>Ambiente leve para edição, formatação, compilação por tarefas e depuração passo a passo da <em>call stack</em>.</p>
+                    <span class="setup-note">Extensão oficial C/C++ + depurador GDB</span>
+                </article>
+                <article class="setup-card">
+                    <h3>Boas práticas e memória</h3>
+                    <p>Priorize <code>fgets</code> para strings, valide o retorno de <code>scanf</code> e emparelhe todo <code>malloc</code> com <code>free</code>.</p>
+                    <span class="setup-note">Zero vazamentos • E/S segura</span>
+                </article>
+            </div>
+
+            <!-- Quiz Interativo -->
+            <div class="quiz-card" id="quiz-card">
+                <div class="quiz-header">
+                    <span class="pill pill-alt">Quiz Interativo</span>
+                    <span class="quiz-progress" id="quiz-progress">Pergunta 1 de 5</span>
+                </div>
+                <h3>Desafio Rápido de C11</h3>
+                <p class="quiz-question" id="quiz-question"></p>
+                <div class="quiz-options" id="quiz-options"></div>
+                <p class="quiz-feedback" id="quiz-feedback" aria-live="polite" hidden></p>
+                <div class="quiz-actions">
+                    <button type="button" class="btn btn-primary btn-sm" id="quiz-next" hidden>Próxima pergunta</button>
+                    <button type="button" class="btn btn-secondary btn-sm" id="quiz-restart">Refazer desafio</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção 4: Dados Acadêmicos e Simulador de Média -->
+        <section id="informacoes" class="section-block" aria-labelledby="info-title">
+            <div class="section-heading">
+                <span class="pill">Informações</span>
+                <h2 id="info-title">Dados acadêmicos da disciplina</h2>
+            </div>
+
+            <div class="info-grid">
+                <article class="info-card">
+                    <h3>Instituição &amp; Docente</h3>
+                    <p><strong>Fatec Mogi Mirim • Centro Paula Souza</strong></p>
+                    <p>Prof. Me. Marcos Roberto de Moraes [Maromo]</p>
+                </article>
+                <article class="info-card">
+                    <h3>Disciplina &amp; Carga horária</h3>
+                    <p><strong>Linguagem de Programação I</strong></p>
+                    <p>80 horas-aula • Padrão ISO C11</p>
+                </article>
+                <article class="info-card">
+                    <h3>Avaliação</h3>
+                    <p><strong>P1 40% • P2 40% • PIN 20%</strong></p>
+                    <p>P1: LP_001–LP_005 • P2: LP_006–LP_010 • PIN: projeto interdisciplinar</p>
+                </article>
+            </div>
+
+            <!-- Simulador de Média Final -->
+            <div class="grade-simulator" id="simulador">
+                <div class="simulator-inputs">
+                    <div class="simulator-head">
+                        <span class="pill">Ferramenta</span>
+                        <h3>Simulador de Média Final</h3>
+                        <p class="formula-inline">Média final = P1 × 0,40 + P2 × 0,40 + PIN × 0,20</p>
+                    </div>
+
+                    <div class="slider-group">
+                        <div class="slider-label">
+                            <label for="p1-range">P1 (40%) — LP_001 a LP_005</label>
+                            <input type="number" id="p1-input" min="0" max="10" step="0.1" value="7.0" aria-label="Nota P1">
+                        </div>
+                        <input type="range" id="p1-range" min="0" max="10" step="0.1" value="7.0">
+                    </div>
+
+                    <div class="slider-group">
+                        <div class="slider-label">
+                            <label for="pin-range">PIN (20%) — Projeto interdisciplinar</label>
+                            <input type="number" id="pin-input" min="0" max="10" step="0.1" value="8.0" aria-label="Nota PIN">
+                        </div>
+                        <input type="range" id="pin-range" min="0" max="10" step="0.1" value="8.0">
+                    </div>
+
+                    <div class="slider-group">
+                        <div class="slider-label">
+                            <label for="p2-range">P2 (40%) — LP_006 a LP_010</label>
+                            <input type="number" id="p2-input" min="0" max="10" step="0.1" value="6.5" aria-label="Nota P2">
+                        </div>
+                        <input type="range" id="p2-range" min="0" max="10" step="0.1" value="6.5">
+                    </div>
+                </div>
+
+                <div class="simulator-result">
+                    <span class="result-label">Média Estimada</span>
+                    <strong class="grade-value" id="grade-value">7,0</strong>
+                    <span class="status-badge status-pass" id="grade-status">Aprovado na média</span>
+                    <p class="result-note" id="grade-needed">Com essas notas de P1 e PIN, você precisaria de <strong>4,0</strong> na P2 para fechar com 6,0.</p>
+                </div>
+            </div>
+
+            <!-- Acordeões Expansíveis -->
+            <div class="accordion-group">
+                <div class="accordion-item">
+                    <button type="button" class="accordion-toggle" aria-expanded="false" aria-controls="acc-metodologia">
+                        <span>Padrão de compilação e metodologia</span>
+                        <span class="accordion-chevron" aria-hidden="true">+</span>
+                    </button>
+                    <div class="accordion-panel" id="acc-metodologia" hidden>
+                        <p>Todos os exemplos e exercícios seguem o padrão <strong>ISO C11</strong> e são compilados com <code>gcc -std=c11 -Wall -Wextra -pedantic</code>. A sequência evolui da sintaxe básica para modularização, ponteiros, alocação dinâmica e persistência em arquivos, culminando em projetos aplicados (PBL Livraria e TAD Aluno).</p>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <button type="button" class="accordion-toggle" aria-expanded="false" aria-controls="acc-referencias">
+                        <span>Referências bibliográficas</span>
+                        <span class="accordion-chevron" aria-hidden="true">+</span>
+                    </button>
+                    <div class="accordion-panel" id="acc-referencias" hidden>
+                        <ul class="ref-list">
+                            <li>DAMAS, L. M. D. <cite>Linguagem C</cite>. Rio de Janeiro: LTC, 2007.</li>
+                            <li>SCHILDT, Herbert. <cite>C Completo e Total</cite>. 3. ed. São Paulo: Pearson, 1997.</li>
+                            <li>ISO/IEC 9899:2011. <cite>Programming languages — C (C11 Standard)</cite>. Genebra: ISO, 2011.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
         </section>
     </main>
 
+    <!-- Rodapé Institucional -->
     <footer class="site-footer">
-        <div class="container footer-content">
-            <p>Fatec • Centro Paula Souza | Linguagem de Programação I</p>
-            <p>Conteúdo didático para fins educacionais.</p>
+        <div class="container footer-grid">
+            <div>
+                <div class="footer-brand">
+                    <span class="brand-badge brand-badge-fatec footer-badge">Fatec</span>
+                    <span class="brand-badge brand-badge-cps footer-badge">CPS</span>
+                </div>
+                <p class="footer-desc">
+                    Material didático da disciplina <strong>Linguagem de Programação I</strong> (ISO C11) para fins educacionais na Fatec Mogi Mirim • Centro Paula Souza.
+                </p>
+            </div>
+            <div class="footer-links">
+                <h4>Acesso rápido</h4>
+                <a href="#pilares">Fundamentos</a>
+                <a href="#materiais">Materiais em PDF</a>
+                <a href="#ambiente">Ambiente &amp; Quiz</a>
+                <a href="#simulador">Simulador de Média</a>
+            </div>
+        </div>
+        <div class="container footer-bottom">
+            <span>© 2026 — Linguagem de Programação I • Fatec Mogi Mirim</span>
+            <span>Prof. Me. Marcos Roberto de Moraes [Maromo]</span>
         </div>
     </footer>
+    <div class="cps-ribbon" aria-hidden="true"></div>
+
+    <!-- Navegação Inferior Mobile -->
+    <nav class="mobile-bottom-nav" aria-label="Atalhos rápidos">
+        <a href="#top">Início</a>
+        <a href="#materiais">PDFs</a>
+        <a href="#ambiente">Quiz</a>
+        <a href="#simulador">Média</a>
+    </nav>
+
+    <!-- Botão Voltar ao Topo -->
+    <button type="button" class="back-to-top" id="back-to-top" aria-label="Voltar ao topo" hidden>↑</button>
 </body>
 </html>
