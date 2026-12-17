@@ -1,252 +1,176 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Portal institucional da disciplina de Linguagem de Programação com materiais, pilares e informações acadêmicas.">
-    <title>Portal LP - Fatec Mogi Mirim</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Materiais e informações da disciplina Linguagem de Programação I da Fatec, Centro Paula Souza.">
+    <meta name="theme-color" content="#B20000">
+    <title>Linguagem de Programação I | Fatec</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
 </head>
 <body>
-    <header class="site-header">
-        <div class="container nav-bar">
-            <a href="#top" class="brand" aria-label="Portal LP - início">
-                <img src="img/fatec_mogi_mirim.png" alt="Logo Fatec Mogi Mirim"
-                    onerror="this.onerror=null;this.src='https://placehold.co/220x70/0f2b3c/ffffff?text=Fatec+Mogi+Mirim';">
-                <div>
-                    <span class="eyebrow">Fatec Mogi Mirim</span>
-                    <strong>Linguagem de Programação</strong>
-                </div>
-            </a>
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
 
-            <nav class="nav-links" aria-label="Navegação principal">
-                <a href="#fundamentos">Fundamentos</a>
+    <div class="government-bar">
+        Governo do Estado de São Paulo
+    </div>
+
+    <div class="accessibility-bar" aria-label="Opções de acessibilidade">
+        <span class="institution-name">Centro Paula Souza <span aria-hidden="true">|</span> Fatec</span>
+        <div class="accessibility-controls">
+            <button type="button" id="font-decrease" aria-label="Diminuir tamanho do texto">A−</button>
+            <button type="button" id="font-increase" aria-label="Aumentar tamanho do texto">A+</button>
+            <button type="button" id="contrast-toggle" aria-pressed="false">Alto contraste</button>
+        </div>
+    </div>
+
+    <header class="site-header">
+        <div class="container header-content">
+            <a class="brand" href="#inicio" aria-label="Linguagem de Programação I — início">
+                <span class="brand-kicker">Fatec • Centro Paula Souza</span>
+                <span class="brand-title">Linguagem de Programação I</span>
+            </a>
+            <nav aria-label="Navegação principal">
+                <a href="#conteudos">Conteúdos</a>
                 <a href="#materiais">Materiais</a>
-                <a href="#informacoes">Informações</a>
-                <button id="theme-toggle" type="button" class="theme-toggle" aria-label="Alternar tema">
-                    <svg id="theme-toggle-dark-icon" class="icon" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path>
-                    </svg>
-                    <svg id="theme-toggle-light-icon" class="icon hidden" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd" clip-rule="evenodd"></path>
-                    </svg>
-                </button>
+                <a href="#disciplina">Disciplina</a>
             </nav>
         </div>
     </header>
 
-    <main id="top" class="container">
-        <section class="hero">
-            <div class="hero-content">
-                <span class="pill">Disciplina LP</span>
-                <h1>Uma experiência de aprendizagem mais moderna para a programação em C.</h1>
-                <p>Explore os fundamentos da linguagem, acesse materiais didáticos e acompanhe as informações acadêmicas da disciplina em um ambiente visual mais claro e profissional.</p>
-                <div class="hero-actions">
-                    <a href="#materiais" class="btn btn-primary">Acessar materiais</a>
-                    <a href="#informacoes" class="btn btn-secondary">Ver informações</a>
-                </div>
-                <div class="hero-stats">
-                    <div class="stat-card">
-                        <strong>10</strong>
-                        <span>Materiais em destaque</span>
-                    </div>
-                    <div class="stat-card">
-                        <strong>4</strong>
-                        <span>Fundamentos básicos</span>
-                    </div>
-                    <div class="stat-card">
-                        <strong>80h</strong>
-                        <span>Carga horária</span>
-                    </div>
-                </div>
+    <main id="conteudo" class="container">
+        <section id="inicio" class="hero" aria-labelledby="hero-title">
+            <div>
+                <p class="eyebrow">Programação em C • ISO C11</p>
+                <h1 id="hero-title">Aprenda C com fundamentos, prática e padrões seguros.</h1>
+                <p class="hero-copy">
+                    Acompanhe os dez módulos da disciplina, do primeiro programa em C
+                    à persistência de dados em arquivos.
+                </p>
+                <a class="button" href="#materiais">Consultar materiais</a>
             </div>
-            <div class="hero-panel">
-                <div class="hero-panel-card">
-                    <h2>Resumo da disciplina</h2>
-                    <ul>
-                        <li>Objetivo: desenvolver soluções com lógica e implementação em linguagem C.</li>
-                        <li>Metodologia: aulas e materiais organizados em módulos progressivos.</li>
-                        <li>Formato: teoria e prática com foco em aplicação.</li>
-                    </ul>
-                </div>
+            <aside class="hero-summary" aria-label="Resumo da disciplina">
+                <h2>Trilha da disciplina</h2>
+                <ul>
+                    <li>10 módulos de conteúdo</li>
+                    <li>80 horas-aula</li>
+                    <li>P1 40% • P2 40% • PIN 20%</li>
+                </ul>
+            </aside>
+        </section>
+
+        <section id="conteudos" class="section" aria-labelledby="content-title">
+            <div class="section-heading">
+                <p class="eyebrow">Do básico ao aplicado</p>
+                <h2 id="content-title">Conteúdos da disciplina</h2>
+                <p>Uma sequência progressiva de conceitos e práticas em C11.</p>
+            </div>
+
+            <div class="topic-grid">
+                <article class="topic-card"><h3>Fundamentos de C11</h3><p>História, compilação, estrutura de programas, saída e sequências de escape.</p></article>
+                <article class="topic-card"><h3>Tipos e entrada segura</h3><p>Variáveis, tipos, memória, <code>scanf</code>, <code>sizeof</code> e caracteres.</p></article>
+                <article class="topic-card"><h3>Decisão</h3><p>Lógica booleana, <code>if</code>, ternário e <code>switch</code>.</p></article>
+                <article class="topic-card"><h3>Repetição</h3><p><code>for</code>, <code>while</code>, <code>do..while</code>, <code>break</code> e <code>continue</code>.</p></article>
+                <article class="topic-card"><h3>Vetores, matrizes e strings</h3><p>Memória contígua, percursos, strings e leitura com <code>fgets</code>.</p></article>
+                <article class="topic-card"><h3>Funções e modularização</h3><p>Parâmetros, ponteiros, protótipos e arquivos <code>.h</code>/<code>.c</code>.</p></article>
+                <article class="topic-card"><h3>Recursividade</h3><p>Caso base, convergência e rastreamento da call stack.</p></article>
+                <article class="topic-card"><h3>Ponteiros</h3><p>Endereços, desreferência, aritmética e strings via ponteiros.</p></article>
+                <article class="topic-card"><h3>Structs e alocação dinâmica</h3><p>Registros, TAD, <code>malloc</code>, <code>free</code> e projeto da livraria.</p></article>
+                <article class="topic-card"><h3>Arquivos e persistência</h3><p>Streams, <code>FILE *</code>, leitura e gravação em texto e binário.</p></article>
             </div>
         </section>
 
-        <section id="fundamentos" class="section-block">
+        <section id="materiais" class="section" aria-labelledby="materials-title">
             <div class="section-heading">
-                <span class="pill pill-alt">Fundamentos</span>
-                <h2>Os pilares da programação em C</h2>
-                <p>Conheça os conceitos essenciais para estruturar programas com clareza e eficiência.</p>
+                <p class="eyebrow">PDFs locais</p>
+                <h2 id="materials-title">Materiais por módulo</h2>
+                <p>Os arquivos abrem em uma nova aba. Os PDFs devem estar na pasta <code>materiais</code>.</p>
             </div>
-            <div class="pillars-grid">
-                <article class="flip-card">
-                    <div class="flip-card-inner">
-                        <div class="flip-card-front">
-                            <h3>Variáveis e Tipos</h3>
-                        </div>
-                        <div class="flip-card-back">
-                            <p>Armazenar e representar dados com precisão, desde números até caracteres e estruturas.</p>
-                        </div>
-                    </div>
-                </article>
-                <article class="flip-card">
-                    <div class="flip-card-inner">
-                        <div class="flip-card-front">
-                            <h3>Controle de Fluxo</h3>
-                        </div>
-                        <div class="flip-card-back">
-                            <p>Tomar decisões e repetir ações com estruturas como if, switch, for e while.</p>
-                        </div>
-                    </div>
-                </article>
-                <article class="flip-card">
-                    <div class="flip-card-inner">
-                        <div class="flip-card-front">
-                            <h3>Funções</h3>
-                        </div>
-                        <div class="flip-card-back">
-                            <p>Organizar o código em blocos reutilizáveis e facilitar a resolução de problemas.</p>
-                        </div>
-                    </div>
-                </article>
-                <article class="flip-card">
-                    <div class="flip-card-inner">
-                        <div class="flip-card-front">
-                            <h3>Ponteiros e Memória</h3>
-                        </div>
-                        <div class="flip-card-back">
-                            <p>Manipular dados diretamente na memória para criar soluções mais eficientes e flexíveis.</p>
-                        </div>
-                    </div>
-                </article>
-            </div>
-        </section>
 
-        <section id="materiais" class="section-block">
-            <div class="section-heading">
-                <span class="pill pill-alt">Materiais</span>
-                <h2>Conteúdo organizado por aula</h2>
-                <p>Acesse rapidamente os materiais de apoio em formato digital.</p>
-            </div>
             <div class="materials-grid">
-                <a href="materiais/LP_001.pdf" target="_blank" class="material-card">
-                    <span class="material-number">01</span>
-                    <h3>LP_Aula01</h3>
-                    <p>Introdução à Linguagem C: histórico, vantagens e anatomia básica de um programa.</p>
+                <a class="material-card" href="materiais/LP_001.pdf" target="_blank" rel="noopener">
+                    <span class="module-number">LP_001</span><h3>Introdução à linguagem C11</h3>
+                    <p>Histórico, compilação, anatomia do programa, <code>printf</code> e escapes.</p><span class="pdf-link">Abrir PDF <span aria-hidden="true">↗</span></span>
                 </a>
-                <a href="materiais/LP_002.pdf" target="_blank" class="material-card">
-                    <span class="material-number">02</span>
-                    <h3>LP_Aula02</h3>
-                    <p>Fundamentos da linguagem: tipos de dados, variáveis, identificadores e I/O básicos.</p>
+                <a class="material-card" href="materiais/LP_002.pdf" target="_blank" rel="noopener">
+                    <span class="module-number">LP_002</span><h3>Tipos, variáveis e E/S segura</h3>
+                    <p>Tipos C11, memória, entrada validada, <code>sizeof</code> e <code>char</code>.</p><span class="pdf-link">Abrir PDF <span aria-hidden="true">↗</span></span>
                 </a>
-                <a href="materiais/LP_003.pdf" target="_blank" class="material-card">
-                    <span class="material-number">03</span>
-                    <h3>LP_Aula03</h3>
-                    <p>Estruturas de seleção: controle de fluxo condicional com if e switch.</p>
+                <a class="material-card" href="materiais/LP_003.pdf" target="_blank" rel="noopener">
+                    <span class="module-number">LP_003</span><h3>Estruturas de controle e decisão</h3>
+                    <p>Blocos, operadores lógicos, <code>if..else</code>, ternário e <code>switch</code>.</p><span class="pdf-link">Abrir PDF <span aria-hidden="true">↗</span></span>
                 </a>
-                <a href="materiais/LP_004.pdf" target="_blank" class="material-card">
-                    <span class="material-number">04</span>
-                    <h3>LP_Aula04</h3>
-                    <p>Estruturas de repetição: laços com for, while, do-while, break e continue.</p>
+                <a class="material-card" href="materiais/LP_004.pdf" target="_blank" rel="noopener">
+                    <span class="module-number">LP_004</span><h3>Estruturas de repetição</h3>
+                    <p>Laços <code>for</code>, <code>while</code>, <code>do..while</code>, <code>break</code> e <code>continue</code>.</p><span class="pdf-link">Abrir PDF <span aria-hidden="true">↗</span></span>
                 </a>
-                <a href="materiais/LP_005.pdf" target="_blank" class="material-card">
-                    <span class="material-number">05</span>
-                    <h3>LP_Aula05</h3>
-                    <p>Vetores, matrizes e introdução a strings.</p>
+                <a class="material-card" href="materiais/LP_005.pdf" target="_blank" rel="noopener">
+                    <span class="module-number">LP_005</span><h3>Vetores, matrizes e strings seguras</h3>
+                    <p>Estruturas homogêneas, row-major, <code>fgets</code> e <code>string.h</code>.</p><span class="pdf-link">Abrir PDF <span aria-hidden="true">↗</span></span>
                 </a>
-                <a href="materiais/LP_006.pdf" target="_blank" class="material-card">
-                    <span class="material-number">06</span>
-                    <h3>LP_Aula06</h3>
-                    <p>Modularização com funções, parâmetros e valores de retorno.</p>
+                <a class="material-card" href="materiais/LP_006.pdf" target="_blank" rel="noopener">
+                    <span class="module-number">LP_006</span><h3>Funções e modularização</h3>
+                    <p>Parâmetros, passagem por valor/referência, protótipos e módulos.</p><span class="pdf-link">Abrir PDF <span aria-hidden="true">↗</span></span>
                 </a>
-                <a href="materiais/LP_007.pdf" target="_blank" class="material-card">
-                    <span class="material-number">07</span>
-                    <h3>LP_Aula07</h3>
-                    <p>Funções recursivas e aplicação prática em problemas clássicos.</p>
+                <a class="material-card" href="materiais/LP_007.pdf" target="_blank" rel="noopener">
+                    <span class="module-number">LP_007</span><h3>Funções recursivas</h3>
+                    <p>Decomposição de problemas, call stack e caso base seguro.</p><span class="pdf-link">Abrir PDF <span aria-hidden="true">↗</span></span>
                 </a>
-                <a href="materiais/LP_008.pdf" target="_blank" class="material-card">
-                    <span class="material-number">08</span>
-                    <h3>LP_Aula08</h3>
-                    <p>Introdução a ponteiros: declaração, operadores e manipulação de memória.</p>
+                <a class="material-card" href="materiais/LP_008.pdf" target="_blank" rel="noopener">
+                    <span class="module-number">LP_008</span><h3>Ponteiros e aritmética de memória</h3>
+                    <p>Endereços, operadores <code>&amp;</code> e <code>*</code>, strings e aritmética.</p><span class="pdf-link">Abrir PDF <span aria-hidden="true">↗</span></span>
                 </a>
-                <a href="materiais/LP_009.pdf" target="_blank" class="material-card">
-                    <span class="material-number">09</span>
-                    <h3>LP_Aula09</h3>
-                    <p>Estruturas, registros e tipos derivados para dados complexos.</p>
+                <a class="material-card" href="materiais/LP_009.pdf" target="_blank" rel="noopener">
+                    <span class="module-number">LP_009</span><h3>Structs e alocação dinâmica</h3>
+                    <p><code>struct</code>, <code>typedef</code>, TAD, <code>malloc</code>/<code>free</code> e PBL Livraria.</p><span class="pdf-link">Abrir PDF <span aria-hidden="true">↗</span></span>
                 </a>
-                <a href="materiais/LP_010.pdf" target="_blank" class="material-card">
-                    <span class="material-number">10</span>
-                    <h3>LP_Aula10</h3>
-                    <p>Manipulação de arquivos: leitura, escrita e organização de dados.</p>
+                <a class="material-card" href="materiais/LP_010.pdf" target="_blank" rel="noopener">
+                    <span class="module-number">LP_010</span><h3>Arquivos e persistência em C11</h3>
+                    <p><code>FILE *</code>, texto/binário, linha de comando e TAD Aluno.</p><span class="pdf-link">Abrir PDF <span aria-hidden="true">↗</span></span>
                 </a>
             </div>
         </section>
 
-        <section id="informacoes" class="section-block">
+        <section id="disciplina" class="section" aria-labelledby="discipline-title">
             <div class="section-heading">
-                <span class="pill pill-alt">Informações</span>
-                <h2>Dados acadêmicos da disciplina</h2>
-                <p>Entenda os objetivos, avaliação e referências da unidade.</p>
+                <p class="eyebrow">Informações acadêmicas</p>
+                <h2 id="discipline-title">Sobre a disciplina</h2>
             </div>
 
-            <div class="info-grid">
-                <article class="info-card">
-                    <h3>Objetivo</h3>
-                    <p>Desenvolver soluções com raciocínio lógico e implementação em linguagem de programação.</p>
-                </article>
-                <article class="info-card">
-                    <h3>Carga horária</h3>
-                    <p>4 horas semanais, distribuídas em 2 horas teóricas e 2 horas práticas.</p>
-                </article>
-                <article class="info-card">
-                    <h3>Avaliação</h3>
-                    <p>Fórmula: P1 × 0,40 + P2 × 0,40 + PIN × 0,20.</p>
-                </article>
+            <div class="facts-grid">
+                <article class="fact-card"><h3>Instituição</h3><p>Fatec • Centro Paula Souza</p></article>
+                <article class="fact-card"><h3>Disciplina</h3><p>Linguagem de Programação I — 80 horas-aula</p></article>
+                <article class="fact-card"><h3>Docente</h3><p>Prof. Me. Marcos Roberto de Moraes [Maromo]</p></article>
+                <article class="fact-card"><h3>Padrão de compilação</h3><p><code>gcc -std=c11 -Wall -Wextra -pedantic</code></p></article>
             </div>
 
-            <div class="accordion-stack">
-                <div class="accordion-item active">
-                    <h3 class="accordion-header">
-                        <button type="button" class="accordion-toggle">
-                            <span>Metodologia</span>
-                            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M19 9l-7 7-7-7"></path></svg>
-                        </button>
-                    </h3>
-                    <div class="accordion-content">
-                        <p>Prática de laboratório, teoria aplicada e acompanhamento de conteúdos fundamentais para o desenvolvimento de soluções em linguagem C.</p>
-                    </div>
-                </div>
-
-                <div class="accordion-item">
-                    <h3 class="accordion-header">
-                        <button type="button" class="accordion-toggle">
-                            <span>Referências bibliográficas</span>
-                            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M19 9l-7 7-7-7"></path></svg>
-                        </button>
-                    </h3>
-                    <div class="accordion-content">
-                        <ul>
-                            <li>LOPES, A.; GARCIA, G. Introdução à Programação - 500 Algoritmos.</li>
-                            <li>DAMAS, L. M. D. Linguagem C.</li>
-                            <li>ASCENCIO, A. F. G.; CAMPOS, E. A. V. Fundamentos da Programação de Computadores.</li>
-                        </ul>
-                    </div>
-                </div>
+            <div class="evaluation">
+                <h3>Avaliação do semestre</h3>
+                <p class="formula">Média final = P1 × 0,40 + P2 × 0,40 + PIN × 0,20</p>
+                <p>P1: LP_001–LP_005 • P2: LP_006–LP_010 • PIN: projeto interdisciplinar.</p>
             </div>
+
+            <details class="references">
+                <summary>Referências bibliográficas</summary>
+                <ul>
+                    <li>DAMAS, L. M. D. <cite>Linguagem C</cite>. Rio de Janeiro: LTC, 2007.</li>
+                    <li>SCHILDT, Herbert. <cite>C Completo e Total</cite>. 3. ed. São Paulo: Pearson, 1997.</li>
+                    <li>ISO/IEC 9899:2011. <cite>Programming languages — C (C11 Standard)</cite>. Genebra: ISO, 2011.</li>
+                </ul>
+            </details>
         </section>
     </main>
 
     <footer class="site-footer">
         <div class="container footer-content">
-            <p>© 2025 - Disciplina de Linguagem de Programação | Fatec Mogi Mirim “Arthur de Azevedo”</p>
-            <p>Desenvolvido por Prof. Mestre Marcos Roberto de Moraes [Maromo]</p>
+            <p>Fatec • Centro Paula Souza | Linguagem de Programação I</p>
+            <p>Conteúdo didático para fins educacionais.</p>
         </div>
     </footer>
-
-    <script src="script.js"></script>
 </body>
 </html>

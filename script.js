@@ -1,45 +1,40 @@
-document.addEventListener('DOMContentLoaded', () => {
-    const themeToggleBtn = document.getElementById('theme-toggle');
-    const themeToggleDarkIcon = document.getElementById('theme-toggle-dark-icon');
-    const themeToggleLightIcon = document.getElementById('theme-toggle-light-icon');
+document.addEventListener("DOMContentLoaded", () => {
+    const root = document.documentElement;
+    const decrease = document.getElementById("font-decrease");
+    const increase = document.getElementById("font-increase");
+    const contrast = document.getElementById("contrast-toggle");
 
-    const applyTheme = (isDark) => {
-        if (isDark) {
-            document.documentElement.classList.add('dark');
-            themeToggleLightIcon.classList.remove('hidden');
-            themeToggleDarkIcon.classList.add('hidden');
-        } else {
-            document.documentElement.classList.remove('dark');
-            themeToggleDarkIcon.classList.remove('hidden');
-            themeToggleLightIcon.classList.add('hidden');
-        }
+    let fontScale = Number(localStorage.getItem("font-scale")) || 1;
+    const minScale = 0.9;
+    const maxScale = 1.3;
+    const step = 0.1;
+
+    const applyFontScale = () => {
+        fontScale = Math.min(maxScale, Math.max(minScale, fontScale));
+        root.style.setProperty("--font-scale", fontScale.toFixed(1));
+        localStorage.setItem("font-scale", fontScale.toFixed(1));
     };
 
-    const isDarkModePreferred = localStorage.getItem('color-theme') === 'dark' ||
-        (!('color-theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    const applyContrast = (enabled) => {
+        root.classList.toggle("high-contrast", enabled);
+        contrast.setAttribute("aria-pressed", String(enabled));
+        localStorage.setItem("high-contrast", String(enabled));
+    };
 
-    applyTheme(isDarkModePreferred);
+    applyFontScale();
+    applyContrast(localStorage.getItem("high-contrast") === "true");
 
-    themeToggleBtn.addEventListener('click', () => {
-        const isDark = document.documentElement.classList.toggle('dark');
-        localStorage.setItem('color-theme', isDark ? 'dark' : 'light');
-        applyTheme(isDark);
+    decrease.addEventListener("click", () => {
+        fontScale -= step;
+        applyFontScale();
     });
 
-    const accordionToggles = document.querySelectorAll('.accordion-toggle');
+    increase.addEventListener("click", () => {
+        fontScale += step;
+        applyFontScale();
+    });
 
-    accordionToggles.forEach((button) => {
-        button.addEventListener('click', () => {
-            const item = button.closest('.accordion-item');
-            const isActive = item.classList.contains('active');
-
-            document.querySelectorAll('.accordion-item').forEach((entry) => {
-                entry.classList.remove('active');
-            });
-
-            if (!isActive) {
-                item.classList.add('active');
-            }
-        });
+    contrast.addEventListener("click", () => {
+        applyContrast(contrast.getAttribute("aria-pressed") !== "true");
     });
 });
